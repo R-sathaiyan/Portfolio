@@ -46,7 +46,7 @@
         }
 
         body {
-            font-family: Arial, sans-serif;
+            font-family: Inter, Arial, sans-serif;
             margin: 0;
             padding: 0;
             background: var(--bg-color);
@@ -93,6 +93,48 @@
             display: flex;
             gap: 20px;
             align-items: center;
+        }
+
+        .nav-menu-toggle {
+            display: none;
+            width: 44px;
+            height: 44px;
+            padding: 10px;
+            border: 1px solid var(--nav-border);
+            border-radius: 12px;
+            background: var(--nav-bg);
+            color: var(--text-color);
+            cursor: pointer;
+        }
+
+        .nav-menu-toggle svg {
+            width: 22px;
+            height: 22px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+        }
+
+        .nav-menu-close-icon {
+            display: none;
+            font-size: 18px;
+            line-height: 1;
+        }
+
+        .nav-menu-toggle:focus-visible,
+        .nav-links a:focus-visible,
+        #theme-toggle:focus-visible {
+            outline: 3px solid #60a5fa;
+            outline-offset: 3px;
+        }
+
+        .navbar.menu-open .nav-menu-toggle svg {
+            display: none;
+        }
+
+        .navbar.menu-open .nav-menu-close-icon {
+            display: block;
         }
 
         .nav-links a {
@@ -1422,8 +1464,7 @@
 
         @media (max-width: 768px) {
             body {
-                padding: 0;
-                padding-top: 150px;
+                padding: 84px 0 0;
             }
 
             .container {
@@ -1431,18 +1472,77 @@
             }
 
             .navbar {
-                flex-direction: column;
+                flex-direction: row;
                 height: auto;
-                padding: 16px;
+                min-height: 66px;
+                padding: 10px 16px;
+                box-sizing: border-box;
+            }
+
+            .nav-menu-toggle {
+                display: inline-grid;
+                place-items: center;
             }
 
             .nav-links {
-                gap: 12px;
-                margin-top: 12px;
-                flex-wrap: wrap;
-                justify-content: center;
-                width: 100%;
+                position: absolute;
+                top: calc(100% + 8px);
+                left: 12px;
+                right: 12px;
+                display: flex;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 4px;
+                width: auto;
+                margin: 0;
+                padding: 10px;
+                border: 1px solid var(--nav-border);
+                border-radius: 16px;
+                background: var(--nav-bg);
+                box-shadow: 0 16px 36px var(--card-shadow);
+                opacity: 0;
+                visibility: hidden;
+                pointer-events: none;
+                transform: translateY(-8px);
+                transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s linear 0.18s;
+            }
+
+            .navbar.menu-open .nav-links {
+                opacity: 1;
+                visibility: visible;
+                pointer-events: auto;
+                transform: translateY(0);
+                transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s;
+            }
+
+            .nav-links a {
+                display: flex;
+                align-items: center;
+                min-height: 44px;
+                padding: 10px 12px;
+                border-radius: 10px;
                 box-sizing: border-box;
+            }
+
+            .nav-links a:hover {
+                background: var(--nav-hover-bg);
+            }
+
+            #theme-toggle {
+                width: 100%;
+                min-height: 44px;
+                padding: 10px 12px;
+                border-radius: 10px;
+                text-align: left;
+                box-sizing: border-box;
+            }
+
+            .hero {
+                height: auto;
+                min-height: calc(100vh - 84px);
+                box-sizing: border-box;
+                padding: 40px 20px;
+                background-attachment: scroll;
             }
 
             .hero-title {
@@ -1552,7 +1652,7 @@
 
         @media (max-width: 480px) {
             body {
-                padding: 150px 12px 12px;
+                padding: 84px 12px 12px;
             }
 
             .brand h1 {
@@ -2041,7 +2141,15 @@
 <body>
     <nav class="navbar">
         <a href="#home" class="nav-brand">Sathaiyan R</a>
-        <div class="nav-links">
+        <button class="nav-menu-toggle" id="nav-menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="primaryNav" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 7h16"></path>
+                <path d="M4 12h16"></path>
+                <path d="M4 17h16"></path>
+            </svg>
+            <span class="nav-menu-close-icon" aria-hidden="true">&#x2715;</span>
+        </button>
+        <div class="nav-links" id="primaryNav">
             <a href="#" onclick="openAboutModal(); return false;">About</a>
             <a href="#projects">Projects</a>
             <a href="#experience">Experience</a>
@@ -2236,11 +2344,47 @@
             // Mobile Navbar Hide on Scroll
             let lastScrollTop = 0;
             const navbar = document.querySelector('.navbar');
+            const navMenuToggle = document.getElementById('nav-menu-toggle');
+            const navLinks = document.getElementById('primaryNav');
+
+            function setMobileNavOpen(isOpen) {
+                navbar.classList.toggle('menu-open', isOpen);
+                navMenuToggle.setAttribute('aria-expanded', String(isOpen));
+                navMenuToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+                if (isOpen) navbar.style.transform = 'translateY(0)';
+            }
+
+            navMenuToggle.addEventListener('click', () => {
+                setMobileNavOpen(navMenuToggle.getAttribute('aria-expanded') !== 'true');
+            });
+
+            navLinks.addEventListener('click', event => {
+                if (event.target.closest('a')) setMobileNavOpen(false);
+            });
+
+            document.addEventListener('click', event => {
+                if (navMenuToggle.getAttribute('aria-expanded') === 'true' && !navbar.contains(event.target)) {
+                    setMobileNavOpen(false);
+                }
+            });
+
+            document.addEventListener('keydown', event => {
+                if (event.key === 'Escape' && navMenuToggle.getAttribute('aria-expanded') === 'true') {
+                    setMobileNavOpen(false);
+                    navMenuToggle.focus();
+                }
+            });
+
+            window.addEventListener('resize', () => {
+                if (window.innerWidth > 768) setMobileNavOpen(false);
+            });
 
             window.addEventListener('scroll', () => {
                 if (window.innerWidth <= 768) {
                     let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-                    if (scrollTop > lastScrollTop && scrollTop > 70) {
+                    if (navMenuToggle.getAttribute('aria-expanded') === 'true') {
+                        navbar.style.transform = 'translateY(0)';
+                    } else if (scrollTop > lastScrollTop && scrollTop > 70) {
                         // Scrolling down
                         navbar.style.transform = 'translateY(-100%)';
                     } else {
