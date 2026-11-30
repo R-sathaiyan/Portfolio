@@ -243,6 +243,12 @@
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
         }
 
+        .work-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
         .section-divider {
             border: none;
             height: 1px;
@@ -295,32 +301,121 @@
 
         .experience-item {
             position: relative;
-            margin-bottom: 20px;
-            overflow: hidden;
+            margin-bottom: 18px;
+            padding: 22px 24px;
+            border: 1px solid var(--card-border);
+            border-left: 3px solid #94a3b8;
+            border-radius: 14px;
+            background: var(--card-bg);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
         }
 
-        .experience-item h3 {
-            float: left;
+        .experience-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px var(--card-shadow);
+        }
+
+        .experience-item--featured {
+            border-color: rgba(59, 130, 246, 0.28);
+            border-left-color: #3b82f6;
+            background: linear-gradient(120deg, var(--card-bg), var(--card-bg-secondary));
+            animation: experienceReveal 0.55s ease both;
+        }
+
+        .experience-heading {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 10px;
+        }
+
+        .experience-heading h3 {
             margin: 0;
+            font-size: 1.12rem;
+            line-height: 1.4;
         }
 
         .experience-item .visit-link {
-            float: right;
-            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            flex-shrink: 0;
+            gap: 6px;
+            font-size: 0.88rem;
             color: var(--card-text);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .experience-item .visit-link:hover {
+            color: #2563eb;
             text-decoration: underline;
-            background: none;
-            border: none;
-            cursor: pointer;
-            margin-top: 5px;
+        }
+
+        .experience-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 0 0 14px;
+        }
+
+        .experience-meta span {
+            padding: 5px 10px;
+            border: 1px solid var(--card-border);
+            border-radius: 999px;
+            color: var(--card-text);
+            font-size: 0.82rem;
+            line-height: 1.4;
+        }
+
+        .experience-item p {
+            margin: 0 0 14px;
+        }
+
+        .experience-responsibilities {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px 24px;
+            margin: 0;
+            padding-left: 20px;
+            color: var(--card-text);
+            line-height: 1.55;
+        }
+
+        .experience-responsibilities li::marker {
+            color: #3b82f6;
         }
 
         .experience-details {
-            display: none;
-            margin-top: 10px;
-            padding-top: 10px;
+            display: block;
+            margin-top: 20px;
+            padding-top: 20px;
             border-top: 1px solid var(--card-border);
             position: relative;
+        }
+
+        .experience-details[hidden] {
+            display: none;
+        }
+
+        @keyframes experienceReveal {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .experience-item,
+            .experience-item--featured {
+                animation: none;
+                transition: none;
+            }
         }
 
         .project-details {
@@ -344,10 +439,6 @@
         .project-details a {
             text-decoration: underline;
             color: var(--nav-color);
-        }
-
-        .shade-card button:hover~.experience-details {
-            display: block;
         }
 
         /* Contact Details Styling */
@@ -701,6 +792,7 @@
         /* Featured Project Showcase Card Styling */
         .featured-project-card {
             grid-column: 1 / -1;
+            min-width: 0;
             background: linear-gradient(135deg, var(--card-bg) 0%, var(--card-bg-secondary) 100%);
             border: 1.5px solid rgba(59, 130, 246, 0.35);
             border-radius: 18px;
@@ -854,6 +946,7 @@
             border-radius: 4px;
             font-size: 0.88rem;
             color: #2563eb;
+            overflow-wrap: anywhere;
         }
 
         .dark-mode .featured-summary-list code {
@@ -976,6 +1069,7 @@
         @media (max-width: 768px) {
             body {
                 padding: 0;
+                padding-top: 150px;
             }
 
             .container {
@@ -993,6 +1087,8 @@
                 margin-top: 12px;
                 flex-wrap: wrap;
                 justify-content: center;
+                width: 100%;
+                box-sizing: border-box;
             }
 
             .hero-title {
@@ -1053,6 +1149,20 @@
                 font-size: 0.8rem;
             }
 
+            .experience-item {
+                padding: 18px;
+            }
+
+            .experience-heading {
+                flex-direction: column;
+                gap: 6px;
+            }
+
+            .experience-responsibilities {
+                grid-template-columns: 1fr;
+                gap: 6px;
+            }
+
             .project-details h3 {
                 font-size: 1.1rem;
             }
@@ -1088,7 +1198,7 @@
 
         @media (max-width: 480px) {
             body {
-                padding: 12px;
+                padding: 150px 12px 12px;
             }
 
             .brand h1 {
@@ -1112,8 +1222,26 @@
                 margin-bottom: 12px;
             }
 
+            .hero-content {
+                width: 100%;
+                min-width: 0;
+                box-sizing: border-box;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+
             .shade-card {
                 padding: 16px;
+            }
+
+            .work-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .work-grid > * {
+                min-width: 0;
             }
 
             .shade-card h2 {
@@ -1590,7 +1718,7 @@
             <h2>View Projects</h2>
             <p>Explore my recent work across web, mobile, and software development.</p>
             <div id="my-work-list" style="margin-top: 24px;">
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+                <div class="work-grid">
                     <!-- FinOCR Featured Project Card -->
                     <div class="featured-project-card">
                         <div class="featured-header">
@@ -1686,20 +1814,45 @@
         </article>
 
         <article class="shade-card" id="experience" style="margin-bottom: 40px;">
-            <h2>View Experience</h2>
+            <h2>Work Experience</h2>
             <p>Review my professional background, internships, and technical roles.</p>
-            <button type="button" onclick="toggleExperienceDetails()">See Experience</button>
-            <div class="experience-details">
+            <button type="button" onclick="toggleExperienceDetails()" aria-expanded="true" aria-controls="experience-details">Hide Experience</button>
+            <div class="experience-details" id="experience-details">
+                <div class="experience-item experience-item--featured">
+                    <div class="experience-heading">
+                        <h3>Software Tester Intern · 7Dreamz Solutions</h3>
+                        <a href="https://7dreamzsolutions.com/" target="_blank" rel="noopener noreferrer" class="visit-link">
+                            Company website <span aria-hidden="true">↗</span>
+                        </a>
+                    </div>
+                    <div class="experience-meta">
+                        <span>Internship</span>
+                        <span>Nov 26, 2026 – Jan 25, 2027</span>
+                        <span>2 months</span>
+                    </div>
+                    <p>Recently joined 7Dreamz Solutions, gaining practical industry experience in software quality assurance and web application testing.</p>
+                    <ul class="experience-responsibilities">
+                        <li>Create and execute test cases and test scenarios.</li>
+                        <li>Perform manual testing of web applications.</li>
+                        <li>Identify, document, and report software defects.</li>
+                        <li>Perform functional and regression testing.</li>
+                        <li>Test responsive web applications across different screen sizes.</li>
+                        <li>Validate UI components, navigation, and application workflows.</li>
+                        <li>Prepare test documentation and bug reports using Microsoft Excel.</li>
+                        <li>Compare actual results with expected results.</li>
+                        <li>Work with the development team to improve application quality.</li>
+                    </ul>
+                </div>
                 <div class="experience-item">
-                    <h3>AI&DS Intern - Sirpi</h3>
+                    <div class="experience-heading">
+                        <h3>AI&amp;DS Intern · Sirpi</h3>
+                        <a href="https://www.sirpi.io/" target="_blank" rel="noopener noreferrer" class="visit-link">Visit Sirpi <span aria-hidden="true">↗</span></a>
+                    </div>
                     <ul>
-                        <br>
                         <li>Hands on Experience From April 7 to until now</li>
                         <li>Worked on Real time projects</li>
                     </ul>
-                    <a href="https://www.sirpi.io/" target="_blank" class="visit-link">Visit Sirpi</a>
                 </div>
-
             </div>
         </article>
 
@@ -1773,7 +1926,11 @@
 
             function toggleExperienceDetails() {
                 const details = document.querySelector('.experience-details');
-                details.style.display = details.style.display === 'block' ? 'none' : 'block';
+                const toggleButton = document.querySelector('#experience button[aria-controls="experience-details"]');
+                const isExpanded = toggleButton.getAttribute('aria-expanded') === 'true';
+                details.hidden = isExpanded;
+                toggleButton.setAttribute('aria-expanded', String(!isExpanded));
+                toggleButton.textContent = isExpanded ? 'See Experience' : 'Hide Experience';
             }
 
             const projectsData = [
@@ -1862,7 +2019,7 @@
 
                 const projectsToShow = showingAllProjects ? allProjects : allProjects.slice(0, 2);
 
-                let html = '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">';
+                let html = '<div class="work-grid">';
                 projectsToShow.forEach(project => {
                     if (project.isFeatured) {
                         const tagsHtml = project.tags && project.tags.length > 0 
@@ -2195,9 +2352,4 @@
     </div>
 
 </body>
-
-<<<<<<< HEAD
 </html>
-=======
-</html>
->>>>>>> fc0819fd85a0d94de0ad253c54a2c8fa1e98e54a
